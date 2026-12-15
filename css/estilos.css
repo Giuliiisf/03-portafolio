@@ -692,7 +692,6 @@ main {
 
 /* OPCIONES CHOICE Y CHECKBOX */
 
-
 /* CHOICE Y CHECKBOX */
 
 .grupo-opciones {
@@ -737,6 +736,7 @@ main {
 .grupo-opciones label:hover {
     color: var(--color-primario-oscuro);
 }
+
 
 /* MODAL DE ERRORES */
 
