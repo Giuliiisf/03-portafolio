@@ -688,3 +688,110 @@ main {
 .pie-pagina p {
     margin: 0;
 }
+
+
+/* OPCIONES CHOICE Y CHECKBOX */
+
+
+/* CHOICE Y CHECKBOX */
+
+.grupo-opciones {
+    border: 1px solid var(--color-borde);
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin: 20px 0;
+    background-color: var(--color-fondo);
+}
+
+.grupo-opciones legend {
+    color: var(--color-primario-oscuro);
+    font-weight: bold;
+    padding: 0 8px;
+    font-size: 16px;
+}
+
+/* Opciones en una misma línea */
+.grupo-opciones label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    color: var(--color-texto);
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Tamaño y color de los selectores */
+.grupo-opciones input[type="radio"],
+.grupo-opciones input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    accent-color: var(--color-primario);
+    cursor: pointer;
+}
+
+/* Efecto al pasar el cursor */
+.grupo-opciones label:hover {
+    color: var(--color-primario-oscuro);
+}
+
+/* MODAL DE ERRORES */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(40, 25, 30, 0.55);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-contenido {
+    position: relative;
+    background-color: var(--color-superficie);
+    padding: 35px;
+    border: 1px solid var(--color-borde);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 430px;
+    box-shadow: 0 10px 30px rgba(87, 67, 74, 0.2);
+}
+
+.modal-contenido h2 {
+    color: var(--color-primario-oscuro);
+    margin-bottom: 12px;
+}
+
+.modal-contenido p {
+    color: var(--color-texto-suave);
+}
+
+.modal-contenido ul {
+    padding-left: 22px;
+    margin: 20px 0;
+}
+
+.modal-contenido li {
+    color: var(--color-texto);
+    margin-bottom: 12px;
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: none;
+    border: none;
+    color: var(--color-primario-oscuro);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.cerrar-modal:hover {
+    color: var(--color-primario);
+}

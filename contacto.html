@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -28,22 +29,27 @@
         <p class="subtitulo">HABLEMOS</p>
         <h1>Contacto</h1>
         <p>
-            Si deseas conocer más sobre mis proyectos o establecer contacto, puedes escribirme mediante los siguientes medios.
+            Si deseas conocer más sobre mis proyectos o establecer contacto,
+            puedes escribirme mediante los siguientes medios.
         </p>
     </section>
 
     <section class="contacto-contenedor">
 
+        <!-- INFORMACIÓN DE CONTACTO -->
         <article class="contacto-informacion">
             <h2>Conectemos</h2>
 
             <p>
-                Estoy abierta a conocer nuevas oportunidades, compartir ideas y continuar desarrollándome profesionalmente.
+                Estoy abierta a conocer nuevas oportunidades, compartir ideas
+                y continuar desarrollándome profesionalmente.
             </p>
 
             <div class="contacto-dato">
                 <h3>Correo electrónico</h3>
-                <a href="mailto:gfreirer@est.ups.edu.ec">gfreirer@est.ups.edu.ec</a>
+                <a href="mailto:gfreirer@est.ups.edu.ec">
+                    gfreirer@est.ups.edu.ec
+                </a>
             </div>
 
             <div class="contacto-dato">
@@ -57,26 +63,83 @@
             </div>
         </article>
 
+
+        <!-- FORMULARIO DE CONTACTO -->
         <article class="formulario-contacto">
+
             <h2>Envíame un mensaje</h2>
-            <form>
-            <p>
-                <label for="nombre">Nombre:</label><br>
-                <input type="text" id="nombre" name="nombre" required>
-            </p>
-            <p>
-                <label for="correo">Correo electrónico:</label><br>
-                <input type="email" id="correo" name="correo" required>
-            </p>
-            <p>
-                <label for="asunto">Asunto:</label><br>
-                <input type="text" id="asunto" name="asunto" required>
-            </p>
-            <p>
-                <label for="mensaje">Mensaje:</label><br>
-                <textarea id="mensaje" name="mensaje" rows="5" cols="40" required></textarea>
-            </p>
-                <button type="submit" class="boton-principal">Enviar mensaje</button>
+
+            <form id="formContacto" novalidate>
+
+                <p>
+                    <label for="nombre">Nombre:</label><br>
+                    <input type="text" id="nombre" name="nombre">
+                </p>
+
+                <p>
+                    <label for="correo">Correo electrónico:</label><br>
+                    <input type="email" id="correo" name="correo">
+                </p>
+
+                <p>
+                    <label for="asunto">Asunto:</label><br>
+                    <input type="text" id="asunto" name="asunto">
+                </p>
+
+                <!-- CHOICE -->
+                <fieldset class="grupo-opciones">
+
+                    <legend>¿Cuál es el motivo de tu contacto?</legend>
+
+                    <label>
+                        <input type="radio" name="motivo" value="Proyecto">
+                        Proyecto
+                    </label>
+
+                    <label>
+                        <input type="radio" name="motivo" value="Colaboración">
+                        Colaboración
+                    </label>
+
+                    <label>
+                        <input type="radio" name="motivo" value="Consulta">
+                        Consulta
+                    </label>
+
+                </fieldset>
+
+
+                <!-- CHECKBOX -->
+                <fieldset class="grupo-opciones">
+
+                    <legend>¿En qué áreas estás interesado?</legend>
+
+                    <label>
+                        <input type="checkbox" name="intereses" value="Diseño web">
+                        Diseño web
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="intereses" value="Marketing digital">
+                        Marketing digital
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="intereses" value="Realidad aumentada">
+                        Realidad aumentada
+                    </label>
+
+                </fieldset>
+
+
+                <p>
+                    <label for="mensaje">Mensaje:</label><br>
+                    <textarea id="mensaje" name="mensaje" rows="5"></textarea>
+                </p>
+
+                <button type="submit" class="boton-principal">
+                    Enviar mensaje
+                </button>
 
             </form>
         </article>
@@ -85,11 +148,164 @@
 
 </main>
 
+
+<!-- MODAL DE ERRORES -->
+<div id="modalErrores" class="modal">
+
+    <div class="modal-contenido">
+
+        <button type="button" class="cerrar-modal" id="cerrarModal">
+            &times;
+        </button>
+
+        <h2>Revisa tu formulario</h2>
+
+        <p>
+            Por favor, corrige los siguientes campos:
+        </p>
+
+        <ul id="listaErrores"></ul>
+
+        <button type="button" class="boton-principal" id="btnAceptar">
+            Entendido
+        </button>
+
+    </div>
+
+</div>
+
+
 <footer class="pie-pagina">
     <p>© 2026 Giuliana Freire · Portafolio profesional</p>
 </footer>
 
+
+<!-- VALIDACIONES JAVASCRIPT -->
+<script>
+
+    const formulario = document.getElementById("formContacto");
+    const modal = document.getElementById("modalErrores");
+    const listaErrores = document.getElementById("listaErrores");
+
+    formulario.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let errores = [];
+
+        // VALIDAR NOMBRE
+        const nombre = document.getElementById("nombre").value.trim();
+
+        if (nombre === "") {
+            errores.push("Debes ingresar tu nombre.");
+        }
+
+        // VALIDAR CORREO
+        const correo = document.getElementById("correo");
+
+        if (correo.value.trim() === "") {
+            errores.push("Debes ingresar tu correo electrónico.");
+        } else if (!correo.checkValidity()) {
+            errores.push("El correo electrónico no tiene un formato válido.");
+        }
+
+        // VALIDAR ASUNTO
+        const asunto = document.getElementById("asunto").value.trim();
+
+        if (asunto === "") {
+            errores.push("Debes ingresar el asunto.");
+        }
+
+        // VALIDAR CHOICE: SOLO UNA OPCIÓN
+        const motivo = document.querySelector(
+            'input[name="motivo"]:checked'
+        );
+
+        if (!motivo) {
+            errores.push("Debes seleccionar un motivo de contacto.");
+        }
+
+        // VALIDAR CHECKBOX: MÍNIMO DOS OPCIONES
+        const intereses = document.querySelectorAll(
+            'input[name="intereses"]:checked'
+        );
+
+        if (intereses.length < 2) {
+            errores.push("Debes seleccionar al menos dos áreas de interés.");
+        }
+
+        // VALIDAR MENSAJE
+        const mensaje = document.getElementById("mensaje").value.trim();
+
+        if (mensaje === "") {
+            errores.push("Debes escribir un mensaje.");
+        }
+
+
+        // MOSTRAR MODAL SI EXISTEN ERRORES
+        if (errores.length > 0) {
+
+            listaErrores.innerHTML = "";
+
+            errores.forEach(function(error) {
+
+                const elemento = document.createElement("li");
+
+                elemento.textContent = error;
+
+                listaErrores.appendChild(elemento);
+
+            });
+
+            modal.style.display = "flex";
+
+        } else {
+
+            alert("¡Formulario validado correctamente!");
+
+            formulario.reset();
+
+        }
+
+    });
+
+
+    // CERRAR MODAL CON LA X
+    document.getElementById("cerrarModal").addEventListener("click", function() {
+
+        modal.style.display = "none";
+
+    });
+
+
+    // CERRAR MODAL CON EL BOTÓN
+    document.getElementById("btnAceptar").addEventListener("click", function() {
+
+        modal.style.display = "none";
+
+    });
+
+
+    // CERRAR MODAL AL PRESIONAR FUERA
+    modal.addEventListener("click", function(event) {
+
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+
+    });
+
+
+    // CERRAR MODAL CON ESCAPE
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            modal.style.display = "none";
+        }
+
+    });
+
+</script>
+
 </body>
 </html>
-
-
